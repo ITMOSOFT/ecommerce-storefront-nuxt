@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; font-family: 'DM Sans', sans-serif; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #f5f3ee; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.site-shell { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+.eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.nav-link { color: #68716b; transition: color .2s ease; }
+.nav-link:hover, .router-link-active.nav-link { color: #18211f; }
+.icon-link { width: 42px; height: 42px; align-items: center; justify-content: center; border: 1px solid #e1e2da; border-radius: 999px; transition: background .2s, transform .2s; }
+.icon-link:hover { background: white; transform: translateY(-2px); }
+.cart-link { display: inline-flex; align-items: center; gap: 9px; border-radius: 999px; background: #18211f; padding: 12px 17px; color: white; font-size: 12px; font-weight: 700; transition: background .2s, transform .2s; }
+.cart-link:hover { background: #526c5b; transform: translateY(-2px); }
+.cart-count { display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 999px; background: #d7f36b; color: #18211f; font-size: 10px; }
+.btn-primary { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; background: #18211f; padding: 0 25px; color: white; font-size: 13px; font-weight: 700; transition: background .2s, transform .2s, box-shadow .2s; }
+.btn-primary:hover { transform: translateY(-2px); background: #526c5b; box-shadow: 0 12px 25px #18211f1a; }
+.btn-secondary { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; border: 1px solid #d8dcd3; border-radius: 999px; padding: 0 23px; color: #18211f; font-size: 13px; font-weight: 700; transition: border .2s, background .2s; }
+.btn-secondary:hover { border-color: #18211f; background: white; }
+.field { width: 100%; min-height: 50px; border: 1px solid #dedfd7; border-radius: 12px; background: #fffefa; padding: 0 15px; color: #18211f; outline: none; transition: border .2s, box-shadow .2s; }
+.field:focus { border-color: #526c5b; box-shadow: 0 0 0 3px #526c5b18; }
+.field-label { display: block; margin-bottom: 8px; color: #59645d; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+.product-image { aspect-ratio: 4 / 5; overflow: hidden; background: #e8e7df; }
+.product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.product-card:hover .product-image img { transform: scale(1.055); }
+.soft-card { border: 1px solid #e5e4dd; border-radius: 22px; background: #fffefa; }
+.page-enter { animation: page-enter .55s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes page-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+::selection { background: #d7f36b; color: #18211f; }
+@media (max-width: 640px) { .site-shell { width: min(100% - 32px, 1240px); } }
+.hero-art { position: relative; overflow: hidden; background: radial-gradient(circle at 70% 24%, #f4f1e7 0 12%, transparent 12.5%), linear-gradient(140deg, #dce3d6 0%, #e9e4d9 48%, #d4d8cd 100%); }
+.hero-orb { position: absolute; width: 62%; aspect-ratio: 1; top: 8%; left: 20%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f8f6ed, #c6d1c1 68%, #9eae9f); box-shadow: 25px 35px 60px #263a2b20; }
+.hero-sculpture { position: absolute; width: 40%; height: 55%; bottom: 10%; left: 31%; border-radius: 45% 45% 18% 18%; background: linear-gradient(110deg, #f7f4e9, #c7cdbf 52%, #aeb9aa); box-shadow: 20px 35px 45px #18211f24; transform: rotate(-8deg); }
+.hero-sculpture span { position: absolute; width: 55%; height: 45%; left: 23%; top: -20%; border-radius: 50%; background: linear-gradient(135deg, #f7f4e9, #c4ccbd); }
+.hero-sculpture i { position: absolute; width: 18%; height: 60%; right: -13%; top: 10%; border: 12px solid #b8c2b3; border-left: 0; border-radius: 0 60% 60% 0; }
