@@ -52,7 +52,7 @@ const createCheckoutIdempotencyKey = (): string => {
 }
 
 useHead({ title: 'Secure checkout' })
-const cart = useCart(); const money = useMoney(); const { request } = useApi(); const auth = useCustomerAuth()
+const cart = useCart(); const money = useMoney(); const { request } = useApi(); const auth = useCustomerAuth(); const storefrontSession = useStorefrontSession()
 const configData = useNuxtData<{ data: { payment_methods: PaymentMethod[]; shipping_methods: ShippingMethod[] } }>('storefront-config')
 const paymentMethods = computed(() => configData.data.value?.data?.payment_methods || [])
 const shippingMethods = computed(() => configData.data.value?.data?.shipping_methods || [])
@@ -63,7 +63,7 @@ const refreshQuote = async () => {
   if (!cart.lines.value.length || !form.shipping_method_id || !form.city || !form.country) { quote.value = null; return }
   quoting.value = true; quoteError.value = ''
   try {
-    const result = await request<{ data: CheckoutQuote }>('/checkout/quote', { method: 'POST', body: { cart: cart.lines.value.map(l => ({ product_id: l.product_id, variant_id: l.variant_id, quantity: l.quantity })), address: quoteAddress(), shipping_method_id: Number(form.shipping_method_id), coupon_code: form.coupon_code || null } })
+    const result = await request<{ data: CheckoutQuote }>('/checkout/quote', { method: 'POST', body: { cart: cart.lines.value.map(l => ({ product_id: l.product_id, variant_id: l.variant_id, quantity: l.quantity })), cart_session_key: storefrontSession.getKey(), address: quoteAddress(), shipping_method_id: Number(form.shipping_method_id), coupon_code: form.coupon_code || null } })
     quote.value = result.data
   } catch (error: any) { quote.value = null; quoteError.value = error?.data?.message || 'We could not calculate delivery for this address yet.' }
   finally { quoting.value = false }
@@ -82,7 +82,7 @@ const placeOrder = async () => {
       sessionStorage.setItem('storefront-checkout-key', key)
     }
 
-    const response = await request<{ data: PlacedOrder }>('/orders', { method: 'POST', headers: { 'Idempotency-Key': key }, body: { cart: cart.lines.value.map(l => ({ product_id: l.product_id, variant_id: l.variant_id, quantity: l.quantity })), ...form, shipping_method_id: Number(form.shipping_method_id) } })
+    const response = await request<{ data: PlacedOrder }>('/orders', { method: 'POST', headers: { 'Idempotency-Key': key }, body: { cart: cart.lines.value.map(l => ({ product_id: l.product_id, variant_id: l.variant_id, quantity: l.quantity })), cart_session_key: storefrontSession.getKey(), ...form, shipping_method_id: Number(form.shipping_method_id) } })
     sessionStorage.setItem('storefront-last-order', JSON.stringify(response.data))
     sessionStorage.removeItem('storefront-checkout-key')
     cart.clear()

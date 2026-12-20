@@ -12,6 +12,9 @@ A headless Nuxt 3 storefront for the ITMOSOFT Laravel commerce backend. The stor
 - Order confirmation with snapshotted bank account instructions.
 - Customer registration, sign-in, sign-out and order history.
 - Customer order detail and shipment tracking links when available.
+- Customer wishlists with add/remove controls on product cards and product details.
+- Cart activity synchronization to Laravel for active/abandoned cart reporting.
+- Product reviews gated by a delivered order and submitted for administrator moderation.
 - Privacy-conscious analytics consent, page views and 30-second active visitor heartbeat.
 - Session-scoped bearer token storage for customer API authentication.
 
@@ -66,6 +69,12 @@ The API endpoints are:
 | POST | `/api/v1/auth/logout` | Customer token |
 | GET | `/api/v1/orders` | Customer token |
 | GET | `/api/v1/orders/{orderNumber}` | Customer token, owner only |
+| POST | `/api/v1/cart/signal` | Guest or customer, cart activity snapshot |
+| GET | `/api/v1/wishlist` | Customer token |
+| POST | `/api/v1/wishlist/items` | Customer token |
+| DELETE | `/api/v1/wishlist/items/{productId}` | Customer token |
+| GET | `/api/v1/reviews/eligibility/{productId}` | Customer token |
+| POST | `/api/v1/reviews` | Customer token, delivered product only |
 
 Checkout accepts product/variant IDs and quantities, then recalculates prices, discounts, tax, shipping, stock and payment availability on the Laravel server. The browser never submits authoritative totals. Order creation uses an `Idempotency-Key` UUID to prevent duplicate submissions. The browser generates the UUID with `crypto.randomUUID()` when available and falls back to `crypto.getRandomValues()` for local HTTP/LAN development origins where `randomUUID()` may be unavailable.
 
@@ -110,7 +119,7 @@ The heartbeat runs every 30 seconds while the tab is visible. Laravel's analytic
 - The store must have at least one active shipping method and a matching shipping zone/rate for the customer's destination.
 - Bank transfer appears only when the store has configured an active bank account; account instructions are snapshotted onto the order payment and returned with the confirmation response.
 - Customer API tokens expire after 12 hours and are stored in `sessionStorage` in this first iteration. This is a pragmatic cross-origin setup; a production deployment should enforce a strong CSP, keep dependencies patched, and consider a same-site HttpOnly cookie/BFF design if the storefront and API share a parent domain.
-- Email verification, password reset, phone OTP, OAuth, address-book management, wishlist, advanced search and multi-store domain resolution are not part of this first storefront increment.
+- Email verification, password reset, phone OTP, OAuth, address-book management, advanced search and multi-store domain resolution remain later phases. Wishlist, cart signals and delivered-order review submission are included in this integration increment.
 - The current product API provides basic name/description search only. The dedicated search-engine integration is a later phase.
 
 ## Build and verification
@@ -127,3 +136,6 @@ php artisan test
 ```
 
 The build environment used to assemble this package does not have Composer dependencies or Nuxt node modules installed, so Composer resolution, PHPUnit and Nuxt production build must be run in your local environment. PHP syntax checks and archive integrity are performed before delivery.
+
+
+Checkout quote and order requests send the same stable `cart_session_key` UUID. The API uses it to isolate guest checkout rate limits per cart rather than per shared public IP.

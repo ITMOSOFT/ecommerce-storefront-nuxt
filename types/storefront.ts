@@ -10,9 +10,12 @@ export interface ProductVariant {
   available_quantity: number | null; in_stock: boolean
 }
 export interface ProductImage { url: string; alt: string; is_primary: boolean }
+export interface ProductReview { rating: number; title?: string | null; body: string; customer_name: string; created_at?: string | null }
+export interface WishlistProduct { id: number; name: string; slug: string | null; image_url: string | null }
 export interface Product {
   id: number; name: string; slug: string; sku?: string | null; short_description?: string | null
   description?: string | null; images: ProductImage[]; variants: ProductVariant[]
+  review_summary?: { average_rating: number; count: number }; reviews?: ProductReview[]
 }
 export interface CartLine { product_id: number; variant_id: number; quantity: number; product: Product; variant: ProductVariant }
 export interface CheckoutQuote {
